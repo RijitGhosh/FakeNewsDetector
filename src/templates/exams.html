@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exams - Career Path Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="{{ url_for('dashboard') }}" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <h1>Exams & Certifications</h1>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('logout') }}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Exams Section -->
+        <section class="exams-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Available Exams</h2>
+                    <p>Find relevant exams and certifications for your career path</p>
+                </div>
+                <div class="exams-grid">
+                    <div class="exam-card">
+                        <div class="exam-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Entrance Exams</h3>
+                        <p>Undergraduate and Postgraduate entrance examinations</p>
+                        <ul>
+                            <li>Engineering Entrance Exams</li>
+                            <li>Medical Entrance Exams</li>
+                            <li>MBA Entrance Exams</li>
+                            <li>Law Entrance Exams</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card">
+                        <div class="exam-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Professional Certifications</h3>
+                        <p>Industry-recognized professional certifications</p>
+                        <ul>
+                            <li>IT Certifications (AWS, Azure, etc.)</li>
+                            <li>Project Management (PMP, PRINCE2)</li>
+                            <li>Finance (CFA, CPA)</li>
+                            <li>Digital Marketing Certifications</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card">
+                        <div class="exam-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Language Proficiency</h3>
+                        <p>Language proficiency tests</p>
+                        <ul>
+                            <li>IELTS</li>
+                            <li>TOEFL</li>
+                            <li>GRE</li>
+                            <li>GMAT</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card">
+                        <div class="exam-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Technical Skills</h3>
+                        <p>Technical skill assessments</p>
+                        <ul>
+                            <li>Programming Certifications</li>
+                            <li>Data Science Certifications</li>
+                            <li>Cybersecurity Certifications</li>
+                            <li>Cloud Computing Certifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

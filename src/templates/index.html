@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector - AI-Powered Fact Checking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Fake News Detector</h1>
+                </div>
+                <p class="subtitle">AI-Powered Fact Checking & News Verification</p>
+                <div class="stats-badge">
+                    <i class="fas fa-brain"></i>
+                    <span>Machine Learning</span> Powered Detection
+                </div>
+            </div>
+        </header>
+
+        <!-- Detection Section -->
+        <section class="detection-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-search"></i> Analyze News Article</h2>
+                    <p>Enter news text to check if it's real or fake</p>
+                </div>
+                <div class="detection-form">
+                    <div class="text-input-area">
+                        <textarea 
+                            id="newsInput" 
+                            placeholder="Paste the news article text here... (minimum 50 characters for accurate detection)"
+                            rows="8"
+                            minlength="50"></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> characters
+                        </div>
+                    </div>
+                    <div class="detection-controls">
+                        <button class="btn-detect" id="detectBtn">
+                            <i class="fas fa-microscope"></i> Detect Fake News
+                        </button>
+                        <button class="btn-clear" id="clearBtn">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <button class="btn-sample" id="sampleBtn">
+                            <i class="fas fa-file-alt"></i> Load Sample
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loadingIndicator" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Analyzing text with AI...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <h3><i class="fas fa-chart-pie"></i> Detection Result</h3>
+                </div>
+                <div class="result-content">
+                    <div class="result-verdict" id="resultVerdict">
+                        <!-- Result will be displayed here -->
+                    </div>
+                    <div class="confidence-meter">
+                        <div class="confidence-label">Confidence Level</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <div class="confidence-percentage" id="confidencePercentage">0%</div>
+                    </div>
+                    <div class="analysis-details" id="analysisDetails">
+                        <!-- Additional analysis details -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-brain"></i> How It Works</h3>
+                    <div class="info-content">
+                        <div class="info-item">
+                            <div class="info-number">1</div>
+                            <div class="info-text">
+                                <h4>Text Analysis</h4>
+                                <p>Our AI analyzes linguistic patterns, writing style, and content structure.</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">2</div>
+                            <div class="info-text">
+                                <h4>Machine Learning</h4>
+                                <p>Trained on thousands of real and fake news articles for accurate detection.</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">3</div>
+                            <div class="info-text">
+                                <h4>Instant Results</h4>
+                                <p>Get immediate feedback with confidence scores and detailed analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-shield-alt"></i> Features</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Advanced NLP processing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>TF-IDF vectorization</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Logistic Regression model</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>95%+ accuracy rate</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time processing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Confidence scoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stats-card">
+                <h3><i class="fas fa-chart-bar"></i> Model Performance</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">95%+</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Training Samples</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10K</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">&lt;1s</div>
+                        <div class="stat-label">Processing Time</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <p class="footer-text">Fake News Detector</p>
+                <p class="footer-subtitle">AI-Powered Detection</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

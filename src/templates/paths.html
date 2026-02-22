@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ education_level|title }} Paths - Career Path Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="{{ url_for('dashboard') }}" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <h1>{{ education_level|title }} Career Paths</h1>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('logout') }}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-search"></i> Find Career Paths</h2>
+                    <p>Search and filter through {{ education_level }} career opportunities</p>
+                </div>
+                <div class="search-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search by job title, skills, or description..."
+                            autocomplete="off">
+                        <button class="clear-btn" id="clearSearch" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label><i class="fas fa-filter"></i> Filter by Field:</label>
+                            <select id="fieldFilter">
+                                <option value="">All Fields</option>
+                                {% for field in fields %}
+                                <option value="{{ field }}">{{ field }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button class="btn-filter" id="applyFilters">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <button class="btn-reset" id="resetFilters">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loadingIndicator" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading career paths...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <div class="results-header">
+                <h2><i class="fas fa-list"></i> Career Paths</h2>
+                <div class="results-count">
+                    <span id="resultsCount">0</span> paths found
+                </div>
+            </div>
+            <div class="careers-grid" id="careersGrid">
+                <!-- Career cards will be dynamically inserted here -->
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No career paths found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+        </section>
+
+        <!-- Career Detail Modal -->
+        <div class="modal" id="careerModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <div id="modalBody">
+                    <!-- Career details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const educationLevel = '{{ education_level }}';
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
